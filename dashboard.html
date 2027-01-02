@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b12">
+
+    <title>Artist Dashboard | QuaveMusic</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #080b12;
+            color: #f5f6fa;
+            font-family: Inter, sans-serif;
+        }
+
+        .dashboard-layout {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #101621;
+            border-right: 1px solid #242e3e;
+            padding: 28px 20px;
+            box-sizing: border-box;
+        }
+
+        .dashboard-logo {
+            display: block;
+            color: #f5f6fa;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .dashboard-logo span {
+            color: #3985ff;
+        }
+
+        .sidebar-label {
+            color: #8490a3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 25px 0 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #aab4c4;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: rgba(57, 133, 255, 0.12);
+            color: #3985ff;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .dashboard-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-topbar h1 {
+            font-size: 27px;
+            margin: 0 0 8px;
+        }
+
+        .dashboard-topbar p {
+            color: #8490a3;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .profile-pill {
+            border: 1px solid #303c50;
+            background: #101621;
+            border-radius: 30px;
+            padding: 10px 16px;
+            color: #f5f6fa;
+            font-size: 13px;
+        }
+
+        .welcome-panel {
+            padding: 30px;
+            border: 1px solid #242e3e;
+            border-radius: 15px;
+            background: linear-gradient(120deg, #101d33, #101621);
+            margin-bottom: 30px;
+        }
+
+        .welcome-panel span {
+            color: #3985ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+        }
+
+        .welcome-panel h2 {
+            font-size: 27px;
+            margin: 13px 0;
+        }
+
+        .welcome-panel p {
+            color: #aab4c4;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .dashboard-section-title {
+            font-size: 19px;
+            margin: 35px 0 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: #101621;
+            border: 1px solid #242e3e;
+            border-radius: 13px;
+            padding: 23px;
+        }
+
+        .stat-card p {
+            color: #8490a3;
+            font-size: 13px;
+            margin: 0 0 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .profile-panel {
+            background: #101621;
+            border: 1px solid #242e3e;
+            border-radius: 13px;
+            padding: 25px;
+        }
+
+        .profile-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #242e3e;
+            font-size: 14px;
+        }
+
+        .profile-row:last-child {
+            border-bottom: none;
+        }
+
+        .profile-row span:first-child {
+            color: #8490a3;
+        }
+
+        .profile-row span:last-child {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .dashboard-actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logout-button {
+            border: 1px solid #303c50;
+            background: transparent;
+            color: #f5f6fa;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        .logout-button:hover {
+            border-color: #3985ff;
+            color: #3985ff;
+        }
+
+        .dashboard-message {
+            color: #8490a3;
+            font-size: 14px;
+            padding: 20px 0;
+        }
+
+        .dashboard-message.error {
+            color: #ff8585;
+        }
+
+        .dashboard-footer {
+            color: #647187;
+            font-size: 12px;
+            margin-top: 45px;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 190px;
+            }
+
+            .dashboard-main {
+                padding: 25px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid #242e3e;
+            }
+
+            .dashboard-logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .sidebar nav a {
+                white-space: nowrap;
+                margin: 0;
+                padding: 10px;
+            }
+
+            .dashboard-main {
+                padding: 22px 16px;
+            }
+
+            .dashboard-topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 23px;
+            }
+
+            .welcome-panel h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="./index.html" class="dashboard-logo">
+                Quave<span>Music</span>
+            </a>
+
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav>
+                <a href="./dashboard.html" class="active">Overview</a>
+                <a href="#campaigns">My Campaigns</a>
+                <a href="#profile">Artist Profile</a>
+                <a href="#settings">Settings</a>
+            </nav>
+
+            <p class="sidebar-label">QUAVEMUSIC</p>
+
+            <nav>
+                <a href="./index.html">Visit Website</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+
+                <div>
+                    <h1>Artist Dashboard</h1>
+                    <p>Manage your music promotional activities.</p>
+                </div>
+
+                <div class="profile-pill" id="profilePill">
+                    Loading profile...
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME -->
+            <section class="welcome-panel">
+
+                <span>YOUR MUSIC WORKSPACE</span>
+
+                <h2 id="welcomeMessage">
+                    Welcome to QuaveMusic!
+                </h2>
+
+                <p>
+                    Your artist workspace is ready. From here, you will
+                    manage your release campaigns, smart links, QR codes
+                    and audience activity.
+                </p>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section id="campaigns">
+
+                <h2 class="dashboard-section-title">
+                    Campaign Overview
+                </h2>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <p>Active Campaigns</p>
+                        <h3>0</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Total Pre-saves</p>
+                        <h3>0</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Campaign Visits</p>
+                        <h3>0</h3>
+                    </article>
+
+                </div>
+
+                <p class="dashboard-message">
+                    Campaign statistics will appear here once
+                    campaign management is implemented.
+                </p>
+
+            </section>
+
+
+            <!-- ARTIST PROFILE -->
+            <section id="profile">
+
+                <h2 class="dashboard-section-title">
+                    Artist Profile
+                </h2>
+
+                <div class="profile-panel">
+
+                    <div class="profile-row">
+                        <span>Display Name</span>
+                        <span id="displayName">Loading...</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Artist Name</span>
+                        <span id="artistName">Loading...</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Email Address</span>
+                        <span id="artistEmail">Loading...</span>
+                    </div>
+
+                    <div class="profile-row">
+                        <span>Account Status</span>
+                        <span id="accountStatus">Checking...</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <div class="dashboard-actions">
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                >
+                    Log out
+                </button>
+            </div>
+
+            <footer class="dashboard-footer">
+                © <span id="currentYear"></span> QuaveMusic.
+                Your music promotional workspace.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- SUPABASE CLIENT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- QUAVEMUSIC CONFIGURATION -->
+    <script src="./supabase-config.js"></script>
+
+    <!-- DASHBOARD LOGIC -->
+    <script>
+        const supabase = window.quaveSupabase;
+
+        const welcomeMessage =
+            document.getElementById("welcomeMessage");
+
+        const profilePill =
+            document.getElementById("profilePill");
+
+        const logoutButton =
+            document.getElementById("logoutButton");
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+        async function loadDashboard() {
+
+            if (!supabase) {
+                document.getElementById("accountStatus").textContent =
+                    "Connection unavailable";
+                return;
+            }
+
+            try {
+
+                const { data: sessionData, error: sessionError } =
+                    await supabase.auth.getSession();
+
+                if (sessionError) {
+                    throw sessionError;
+                }
+
+                const session = sessionData.session;
+
+                if (!session) {
+                    window.location.replace("./login.html");
+                    return;
+                }
+
+                const user = session.user;
+
+                const { data: profile, error: profileError } =
+                    await supabase
+                        .from("profiles")
+                        .select("display_name, artist_name")
+                        .eq("id", user.id)
+                        .single();
+
+                if (profileError) {
+                    throw profileError;
+                }
+
+                const displayName =
+                    profile.display_name || "Artist";
+
+                const artistName =
+                    profile.artist_name || "Not provided";
+
+                welcomeMessage.textContent =
+                    "Welcome, " + displayName + "!";
+
+                profilePill.textContent = artistName;
+
+                document.getElementById("displayName").textContent =
+                    displayName;
+
+                document.getElementById("artistName").textContent =
+                    artistName;
+
+                document.getElementById("artistEmail").textContent =
+                    user.email || "Not available";
+
+                document.getElementById("accountStatus").textContent =
+                    user.email_confirmed_at
+                        ? "Email verified"
+                        : "Email confirmation pending";
+
+            } catch (error) {
+
+                console.error("Dashboard loading error:", error);
+
+                document.getElementById("accountStatus").textContent =
+                    "Unable to load profile";
+
+                const message = document.createElement("p");
+                message.className = "dashboard-message error";
+                message.textContent =
+                    "We couldn't load your artist profile. Please log out and try again.";
+
+                document.querySelector(".dashboard-main")
+                    .appendChild(message);
+            }
+        }
+
+
+        logoutButton.addEventListener("click", async function() {
+
+            logoutButton.disabled = true;
+            logoutButton.textContent = "Logging out...";
+
+            try {
+
+                const { error } = await supabase.auth.signOut();
+
+                if (error) {
+                    throw error;
+                }
+
+                window.location.replace("./login.html");
+
+            } catch (error) {
+
+                console.error("Logout error:", error);
+
+                logoutButton.disabled = false;
+                logoutButton.textContent = "Log out";
+
+                alert("Logout failed. Please try again.");
+            }
+
+        });
+
+
+        loadDashboard();
+    </script>
+
+</body>
+</html>
