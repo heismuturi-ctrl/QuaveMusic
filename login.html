@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Log in to your QuaveMusic artist account.">
+
+    <meta name="theme-color" content="#080b12">
+
+    <title>Artist Login | QuaveMusic</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .auth-section {
+            min-height: 100vh;
+            padding: 55px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #080b12;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .auth-logo {
+            display: block;
+            text-align: center;
+            font-size: 29px;
+            font-weight: 800;
+            color: #f5f6fa;
+            text-decoration: none;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo span {
+            color: #3985ff;
+        }
+
+        .auth-card {
+            background: #101621;
+            border: 1px solid #242e3e;
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .auth-heading {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .auth-heading h1 {
+            color: #f5f6fa;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .auth-heading p {
+            color: #8490a3;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .auth-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .auth-form label {
+            display: block;
+            color: #f5f6fa;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 1px solid #303c50;
+            border-radius: 9px;
+            background: #080b12;
+            color: #f5f6fa;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .auth-form input:focus {
+            border-color: #3985ff;
+            box-shadow: 0 0 0 3px rgba(57, 133, 255, 0.12);
+        }
+
+        .auth-form input::placeholder {
+            color: #647187;
+        }
+
+        .auth-submit {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 8px;
+        }
+
+        .auth-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .auth-message {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .auth-message.success {
+            display: block;
+            color: #a5f04b;
+            background: rgba(165, 240, 75, 0.08);
+            border: 1px solid rgba(165, 240, 75, 0.25);
+        }
+
+        .auth-message.error {
+            display: block;
+            color: #ff8585;
+            background: rgba(255, 80, 80, 0.08);
+            border: 1px solid rgba(255, 80, 80, 0.25);
+        }
+
+        .auth-links {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .auth-links a,
+        .auth-footer a {
+            color: #3985ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #8490a3;
+            font-size: 14px;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            color: #8490a3;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 25px 20px;
+            }
+
+            .auth-heading h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-section">
+
+        <div class="auth-container">
+
+            <a href="./index.html" class="auth-logo">
+                Quave<span>Music</span>
+            </a>
+
+            <section class="auth-card">
+
+                <div class="auth-heading">
+                    <h1>Welcome back</h1>
+                    <p>
+                        Log in to manage your music campaigns
+                        and artist profile.
+                    </p>
+                </div>
+
+                <div
+                    id="authMessage"
+                    class="auth-message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+                <form id="loginForm" class="auth-form">
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="loginButton"
+                        class="btn btn-primary auth-submit"
+                    >
+                        Log in to QuaveMusic
+                    </button>
+
+                </form>
+
+                <div class="auth-links">
+                    <a href="./forgot-password.html">
+                        Forgot password?
+                    </a>
+                </div>
+
+                <div class="auth-footer">
+                    Don't have an account?
+                    <a href="./signup.html">Create one</a>
+                </div>
+
+            </section>
+
+            <a href="./index.html" class="back-home">
+                ← Back to QuaveMusic homepage
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- SUPABASE CLIENT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- QUAVEMUSIC CONFIGURATION -->
+    <script src="./supabase-config.js"></script>
+
+    <!-- LOGIN LOGIC -->
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const loginButton = document.getElementById("loginButton");
+        const authMessage = document.getElementById("authMessage");
+
+        function showMessage(message, type) {
+            authMessage.textContent = message;
+            authMessage.className = "auth-message " + type;
+        }
+
+        loginForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            if (!window.quaveSupabase) {
+                showMessage(
+                    "Connection unavailable. Please refresh the page.",
+                    "error"
+                );
+                return;
+            }
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
+            authMessage.className = "auth-message";
+
+            try {
+                const { data, error } =
+                    await window.quaveSupabase.auth.signInWithPassword({
+                        email: email,
+                        password: password
+                    });
+
+                if (error) {
+                    throw error;
+                }
+
+                if (!data.session) {
+                    throw new Error("A login session could not be created.");
+                }
+
+                showMessage(
+                    "Login successful. Opening your artist dashboard...",
+                    "success"
+                );
+
+                window.location.href = "./dashboard.html";
+
+            } catch (error) {
+                console.error("QuaveMusic login error:", error);
+
+                showMessage(
+                    error.message || "Login failed. Please try again.",
+                    "error"
+                );
+
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "Log in to QuaveMusic";
+            }
+        });
+    </script>
+
+</body>
+</html>
